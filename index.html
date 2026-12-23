@@ -6,9 +6,11 @@
 <title>Coming soon</title>
 <link rel="icon" href="dodgy.svg" type="image/svg+xml">
 <style>
+  @font-face { font-family: Lexend; font-weight: 400; font-display: swap; src: url(lexend-400.woff2) format('woff2'); }
+  @font-face { font-family: Lexend; font-weight: 700; font-display: swap; src: url(lexend-700.woff2) format('woff2'); }
   html, body { height: 100%; margin: 0; }
   body {
-    background: #1a1a1a; color: #999; font: 14px/1.4 system-ui, -apple-system, sans-serif;
+    background: #1a1a1a; color: #999; font: 14px/1.4 Lexend, system-ui, -apple-system, sans-serif;
     -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   }
   #soon {
@@ -19,16 +21,35 @@
     touch-action: none; -webkit-touch-callout: none; -webkit-user-drag: none;
   }
   #soon p { margin: 1.5em 0 0; letter-spacing: 0.08em; }
-  #hub { max-width: 520px; margin: 0 auto; padding: 70px 22px; color: #eee; font-size: 16px; }
-  #hub h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: 0.02em; }
-  #hub > p { color: #999; margin: 0 0 30px; }
-  #hub a {
-    display: flex; align-items: center; gap: 16px; padding: 18px; margin-bottom: 16px;
-    background: #262626; border-radius: 18px; color: #eee; text-decoration: none;
+  /* The hub: iron-on patches on green felt. --edge is the stitched border, --round the patch's corners. */
+  #hub {
+    min-height: 100%; box-sizing: border-box; padding: 54px 20px; color: #f6efe0;
+    display: flex; flex-direction: column; justify-content: center; gap: 34px;
+    background: #1d4a34 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  #hub a img { width: 72px; height: 72px; border-radius: 16px; background: #111; }
-  #hub b { display: block; font-size: 20px; }
-  #hub span { color: #999; font-size: 14px; }
+  #hub h1 { margin: 0; font-size: 34px; font-weight: 700; text-align: center; }
+  #hub nav { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 18px; }
+  #hub a { color: inherit; text-decoration: none; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .patch {
+    display: block; position: relative; box-sizing: border-box; width: min(100%, 152px); aspect-ratio: 1;
+    margin: 0 auto 14px; padding: 9px; border-radius: var(--round); box-shadow: 0 5px 9px #0008;
+    background: repeating-conic-gradient(#0000 0 2deg, #0005 2deg 3deg), var(--edge);
+  }
+  .patch::after {
+    content: ""; position: absolute; inset: 16px; border: 2px dashed #fffb; border-radius: var(--round);
+  }
+  .patch > * { display: block; box-sizing: border-box; width: 100%; height: 100%; border-radius: var(--round); }
+  a:active .patch { transform: scale(0.95); }
+  @media (min-width: 700px) {
+    #hub { padding: 54px 36px; gap: 52px; }
+    #hub h1 { font-size: 52px; }
+    #hub nav { gap: 48px 26px; }
+    #hub a { font-size: 20px; }
+    .patch { width: min(100%, 250px); }
+  }
+  @media (min-width: 700px) and (orientation: landscape) {
+    #hub nav { grid-template-columns: repeat(4, 1fr); }
+  }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -39,14 +60,15 @@
 </main>
 <main id="hub" hidden>
   <h1>Sew Mischief</h1>
-  <p>Little things I make</p>
-  <a href="/Snowball/"><img src="snowball.png" alt=""><div><b>Snowball Showdown</b><span>Snowball fight game for iPad</span></div></a>
-  <a href="physics.html"><img src="physics.png" alt=""><div><b>The physics of a paintball</b><span>Slideshow with playable animations</span></div></a>
-  <a href="deck.html"><img src="dodgy.svg" alt=""><div><b>Dodgy features</b><span>Auto-play slide deck</span></div></a>
-  <a href="/fieldday/"><img src="/fieldday/icon-192.png" alt=""><div><b>Field Day</b><span>Build a paintball layout, walk it in 3D, and plan it</span></div></a>
+  <nav>
+    <a href="/Snowball/"><span class="patch" style="--edge:#c8402f;--round:50%;rotate:-4deg"><img src="patch-snowball.webp" alt="" loading="lazy"></span>Snowball Showdown</a>
+    <a href="physics.html"><span class="patch" style="--edge:#e8842c;--round:24%;rotate:3deg"><svg viewBox="0 0 100 100" style="background:#0c1a13"><path d="M20 66Q52 8 78 62" fill="none" stroke="#e8842c" stroke-width="3.5" stroke-dasharray="6 3"/><circle cx="78" cy="65" r="8" fill="#e8842c"/></svg></span>The physics of a paintball</a>
+    <a href="deck.html"><span class="patch" style="--edge:#f2c84b;--round:50%;rotate:-2deg"><img src="dodgy.svg" alt="" style="background:#241536;padding:20%"></span>Dodgy features</a>
+    <a href="/fieldday/"><span class="patch" style="--edge:#8d1f33;--round:24%;rotate:4deg"><img src="patch-fieldday.webp" alt="" loading="lazy"></span>Field Day</a>
+  </nav>
 </main>
 <script>
-  // Secret entrance: hold the logo for 10 seconds to open the hub. Letting go early resets.
+  // Secret entrance: hold the logo for 2 seconds to open the hub. Letting go early resets.
   const logo = document.getElementById('logo');
   let timer = null;
   const stop = () => { clearTimeout(timer); timer = null; };
@@ -57,7 +79,7 @@
       document.getElementById('soon').hidden = true;
       document.getElementById('hub').hidden = false;
       document.title = 'Sew Mischief';
-    }, 10000);
+    }, 2000);
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => logo.addEventListener(t, stop));
   logo.addEventListener('contextmenu', e => e.preventDefault());
