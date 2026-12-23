@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moved</title>
+<script>
+  // The address is lowercase now. Browser tabs go to the new one, and links keep their #code.
+  // A Home Screen icon saved at the old address opens the app right here instead: iOS can treat the new address as
+  // outside that icon, with none of the layouts or scores saved in it. Same page address, same saved data.
+  // The { } keeps these names out of the app's way when it loads in this page.
+  // This file and sw.js are the same in Dodgy/ and Snowball/.
+  {
+    const app = location.pathname.replace(/^\/[^/]+\/.*/, p => '/' + p.split('/')[1].toLowerCase() + '/');
+    const icon = navigator.standalone || !matchMedia('(display-mode: browser)').matches;
+    if (icon || !navigator.onLine) {
+      fetch(app).then(r => { if (!r.ok) throw 0; return r.text(); }).then(html => {
+        document.open();
+        document.write(html.replace(/<head>/i, '$&<base href="' + app + '">'));
+        document.close();
+        navigator.serviceWorker?.register(location.pathname.split('/').slice(0, 2).join('/') + '/sw.js').catch(() => {});
+      }).catch(() => { document.body.textContent = 'Could not open. Check the internet and try again.'; });
+    } else location.replace(app + location.search + location.hash);
+  }
+</script>
+</head>
+<body></body>
+</html>
