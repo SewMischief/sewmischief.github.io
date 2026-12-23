@@ -46,7 +46,7 @@
   <a href="/fieldday/"><img src="/fieldday/icon-192.png" alt=""><div><b>Field Day</b><span>Build a paintball layout, walk it in 3D, and plan it</span></div></a>
 </main>
 <script>
-  // Secret entrance: hold the logo for 10 seconds to open the hub. Letting go early resets.
+  // Secret entrance: hold the logo for 2 seconds to open the hub. Letting go early resets.
   const logo = document.getElementById('logo');
   let timer = null;
   const stop = () => { clearTimeout(timer); timer = null; };
@@ -57,7 +57,7 @@
       document.getElementById('soon').hidden = true;
       document.getElementById('hub').hidden = false;
       document.title = 'Sew Mischief';
-    }, 10000);
+    }, 2000);
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => logo.addEventListener(t, stop));
   logo.addEventListener('contextmenu', e => e.preventDefault());
