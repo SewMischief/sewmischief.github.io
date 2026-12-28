@@ -14,11 +14,14 @@
     const app = location.pathname.replace(/^\/[^/]+\/.*/, p => '/' + p.split('/')[1].toLowerCase() + '/');
     const icon = navigator.standalone || !matchMedia('(display-mode: browser)').matches;
     if (icon || !navigator.onLine) {
+      // Refresh and Update in the app look for "this page's" offline copy. Point them at the new address's.
+      const sw = navigator.serviceWorker, find = sw?.getRegistration.bind(sw);
+      if (sw) sw.getRegistration = (url = app) => find(url);
       fetch(app).then(r => { if (!r.ok) throw 0; return r.text(); }).then(html => {
         document.open();
         document.write(html.replace(/<head>/i, '$&<base href="' + app + '">'));
         document.close();
-        navigator.serviceWorker?.register(location.pathname.split('/').slice(0, 2).join('/') + '/sw.js').catch(() => {});
+        sw?.register(location.pathname.split('/').slice(0, 2).join('/') + '/sw.js').catch(() => {});
       }).catch(() => { document.body.textContent = 'Could not open. Check the internet and try again.'; });
     } else location.replace(app + location.search + location.hash);
   }
