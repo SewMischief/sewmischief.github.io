@@ -23,16 +23,17 @@
   #soon p { margin: 1.5em 0 0; letter-spacing: 0.08em; }
   /* The hub: iron-on patches on green felt. --edge is the stitched border, --round the patch's corners. */
   #hub {
-    min-height: 100%; box-sizing: border-box; padding: 54px 20px; color: #f6efe0;
-    display: flex; flex-direction: column; justify-content: center; gap: 34px;
+    min-height: 100%; box-sizing: border-box; padding: 28px 20px; color: #f6efe0;
+    display: flex; flex-direction: column; justify-content: center; gap: 24px;
     background: #1d4a34 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   #hub h1 { margin: 0; font-size: 34px; font-weight: 700; text-align: center; }
-  #hub nav { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 18px; }
-  #hub a { color: inherit; text-decoration: none; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.25; }
+  /* --cols patches a row; a short last row sits centered. */
+  #hub nav { --cols: 2; --gap: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px var(--gap); }
+  #hub a { width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - 0.1px); color: inherit; text-decoration: none; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.25; }
   .patch {
-    display: block; position: relative; box-sizing: border-box; width: min(100%, 152px); aspect-ratio: 1;
-    margin: 0 auto 14px; padding: 9px; border-radius: var(--round); box-shadow: 0 5px 9px #0008;
+    display: block; position: relative; box-sizing: border-box; width: min(100%, 152px, max(104px, 17.5svh)); aspect-ratio: 1;
+    margin: 0 auto 12px; padding: 9px; border-radius: var(--round); box-shadow: 0 5px 9px #0008;
     background: repeating-conic-gradient(#0000 0 2deg, #0005 2deg 3deg), var(--edge);
   }
   .patch::after {
@@ -43,12 +44,18 @@
   @media (min-width: 700px) {
     #hub { padding: 54px 36px; gap: 52px; }
     #hub h1 { font-size: 52px; }
-    #hub nav { gap: 48px 26px; }
+    #hub nav { --cols: 3; --gap: 26px; row-gap: 48px; }
     #hub a { font-size: 20px; }
     .patch { width: min(100%, 250px); }
   }
-  @media (min-width: 700px) and (orientation: landscape) {
-    #hub nav { grid-template-columns: repeat(4, 1fr); }
+  @media (min-width: 560px) and (orientation: landscape) {
+    #hub nav { --cols: 5; }
+    .patch { width: min(100%, 250px); }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    #hub { padding-block: 24px; gap: 28px; }
+    #hub h1 { font-size: 34px; }
+    #hub a { font-size: 16px; }
   }
   [hidden] { display: none !important; }
 </style>
@@ -62,9 +69,10 @@
   <h1>Sew Mischief</h1>
   <nav>
     <a href="/snowball/"><span class="patch" style="--edge:#c8402f;--round:50%;rotate:-4deg"><img src="patch-snowball.webp" alt="" loading="lazy"></span>Snowball Showdown</a>
-    <a href="physics.html"><span class="patch" style="--edge:#e8842c;--round:24%;rotate:3deg"><svg viewBox="0 0 100 100" style="background:#0c1a13"><path d="M20 66Q52 8 78 62" fill="none" stroke="#e8842c" stroke-width="3.5" stroke-dasharray="6 3"/><circle cx="78" cy="65" r="8" fill="#e8842c"/></svg></span>The physics of a paintball</a>
-    <a href="deck.html"><span class="patch" style="--edge:#f2c84b;--round:50%;rotate:-2deg"><img src="dodgy.svg" alt="" style="background:#241536;padding:20%"></span>Dodgy features</a>
-    <a href="/fieldday/"><span class="patch" style="--edge:#8d1f33;--round:24%;rotate:4deg"><img src="patch-fieldday.webp" alt="" loading="lazy"></span>Field Day</a>
+    <a href="/snowball/download.html"><span class="patch" style="--edge:#4aa3df;--round:24%;rotate:3deg"><svg viewBox="0 0 100 100" style="background:#123a63"><circle cx="50" cy="42" r="23" fill="#fff"/><path d="M50 29V53M40 44L50 54L60 44" fill="none" stroke="#1f6fb5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 65V77H75V65" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Download Snowball</a>
+    <a href="physics.html"><span class="patch" style="--edge:#e8842c;--round:24%;rotate:-3deg"><svg viewBox="0 0 100 100" style="background:#0c1a13"><path d="M20 66Q52 8 78 62" fill="none" stroke="#e8842c" stroke-width="3.5" stroke-dasharray="6 3"/><circle cx="78" cy="65" r="8" fill="#e8842c"/></svg></span>The physics of a paintball</a>
+    <a href="deck.html"><span class="patch" style="--edge:#f2c84b;--round:50%;rotate:4deg"><img src="dodgy.svg" alt="" style="background:#241536;padding:20%"></span>Dodgy features</a>
+    <a href="/fieldday/"><span class="patch" style="--edge:#8d1f33;--round:24%;rotate:-2deg"><img src="patch-fieldday.webp" alt="" loading="lazy"></span>Field Day</a>
   </nav>
 </main>
 <script>
